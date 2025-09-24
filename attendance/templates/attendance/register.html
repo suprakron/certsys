@@ -1,0 +1,203 @@
+{% load static %}
+<!doctype html>
+<html lang="th">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ลงทะเบียน</title>
+    <style>
+        /* Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background-color: #1f3a93;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 30px 0 10px 0;
+        }
+
+        .icon img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .icon p {
+            font-size: 22px;
+            font-weight: 600;
+            color: #1f3a93;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 50px 35px;
+            border-radius: 16px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+            max-width: 720px;
+            width: 90%;
+            margin: 20px auto 40px auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #1f3a93;
+            font-size: 28px;
+            letter-spacing: 0.5px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        form p {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            font-size: 16px;
+            color: #1f3a93;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1f3a93;
+            box-shadow: 0 0 6px rgba(31, 58, 147, 0.3);
+            outline: none;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+            background: linear-gradient(135deg, #1f3a93, #3b5998);
+            color: #fff;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #3b5998, #1f3a93);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        footer {
+            background-color: #1f3a93;
+            color: #fff;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+            margin-top: auto;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 720px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 35px 20px;
+            }
+
+            .icon img {
+                width: 70px;
+                height: 70px;
+            }
+
+            .icon p {
+                font-size: 18px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        ระบบจัดการอบรม
+    </header>
+
+    <div class="icon">
+        <img src="{% static 'attendance/assets/images/icon.png' %}" alt="Logo">
+        <p>การจัดการอบรม</p>
+    </div>
+
+    <div class="container">
+        <h1>ลงทะเบียน (ผู้เข้าร่วม / ผู้จัด)</h1>
+        <form method="post" action="{% url 'attendance:register' %}">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            
+            <p>{{ form.first_name.label_tag }} {{ form.first_name }}</p>
+            <p>{{ form.last_name.label_tag }} {{ form.last_name }}</p>
+
+            <p class="full-width">{{ form.affiliation.label_tag }} {{ form.affiliation }}</p>
+            <p class="full-width">{{ form.faculty_branch.label_tag }} {{ form.faculty_branch }}</p>
+
+            <p class="full-width">{{ form.email.label_tag }} {{ form.email }}</p>
+            <p class="full-width">{{ form.role.label_tag }} {{ form.role }}</p>
+            <p class="full-width">{{ form.day.label_tag }} {{ form.day }}</p>
+
+            <button type="submit">ส่งข้อมูล</button>
+        </form>
+    </div>
+
+    <footer>
+        &copy; 2025 ระบบจัดการอบรม | All Rights Reserved
+    </footer>
+</body>
+
+</html>
